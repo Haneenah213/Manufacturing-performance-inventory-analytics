@@ -74,16 +74,30 @@ The analysis supports:
 ## Data & Methodology Notes
 
 Some operational attributes, including machine, shift, date and distribution-center assignments, are derived using documented transformation rules. Certain production timing assumptions are synthetic and should not be interpreted as actual factory observations.
+## Executive Summary & Business Recommendations
 
-## Project Attribution
+### Key Findings
 
-This portfolio study is adapted from [manufacturing-inventory-analytics](https://github.com/eris03/manufacturing-inventory-analytics).
+The analysis highlights opportunities to improve manufacturing efficiency, strengthen quality control, and reduce inventory-related business risks.
 
-The original implementation, source datasets and relevant licensing information are acknowledged. The project is intended for learning and portfolio demonstration, with further independent extensions to be documented separately.
+- **Production Efficiency:** Overall Equipment Effectiveness (OEE) stands at 65%, highlighting opportunities to improve equipment availability, operating performance, and production output.
+- **Quality Performance:** A defect rate of 3.39% indicates quality losses that warrant further investigation into recurring equipment and production failure patterns.
+- **Inventory Availability:** 465 SKUs are below their defined reorder points, indicating potential stockout and order fulfillment risks.
+- **Revenue Exposure:** These below-reorder SKUs are associated with $145,653 in revenue, highlighting the commercial importance of prioritizing inventory replenishment.
 
-## Getting Started
+### Recommended Business Actions
 
-1. Open `dashboard/index.html` in a browser to view the dashboard preview.
-2. Open the `.pbip` project in Power BI Desktop to inspect the report.
-3. Review `docs/data_dictionary.md` for field definitions.
-4. Review `docs/kpi_validation_output.txt` for KPI validation results.
+| Priority | Recommendation | Expected Business Benefit |
+|---|---|---|
+| High | Investigate equipment downtime and performance losses | Improve production efficiency |
+| High | Prioritize replenishment of critical, below-reorder SKUs | Reduce potential stockouts |
+| Medium | Analyze recurring defect and failure patterns | Strengthen quality control |
+| Medium | Monitor inventory exposure and reorder thresholds | Improve inventory planning |
+
+### Overall Conclusion
+
+The findings indicate that manufacturing efficiency and inventory availability are two important areas for operational improvement. Management should prioritize equipment performance monitoring, proactive inventory replenishment, and ongoing quality analysis.
+
+By combining production and inventory KPIs into a unified reporting environment, this project demonstrates how business intelligence can help operational teams identify performance gaps, quantify potential business exposure, and make more informed decisions.
+
+*Note: Revenue exposure represents the revenue associated with SKUs below reorder thresholds, not confirmed lost revenue. Findings are based on the project's supplied datasets and analytical assumptions.*
