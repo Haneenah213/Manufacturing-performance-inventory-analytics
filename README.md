@@ -1,73 +1,89 @@
-# Manufacturing Operations & Inventory Intelligence
+# Manufacturing Performance & Inventory Analytics
 
-An end-to-end business intelligence project exploring manufacturing efficiency, equipment failures, inventory health, and operational risk using public datasets.
+An end-to-end business intelligence project analyzing manufacturing efficiency, equipment performance, inventory health, and operational risks using SQL, Python, and Power BI.
 
-> **Project provenance:** This is a portfolio adaptation of [eris03/manufacturing-inventory-analytics](https://github.com/eris03/manufacturing-inventory-analytics). The underlying ETL, SQL, data model, dashboard assets, and source materials are retained from that project. The original author's license and dataset attributions are preserved. This repository should be treated as an adapted study project, not as wholly original implementation.
+## Business Problem
 
-## Business problem
+Manufacturing organizations need reliable operational reporting to understand production performance, identify equipment-related losses, monitor inventory availability, and support better operational decisions.
 
-Manufacturing and supply-chain leaders need a consistent view of production efficiency and inventory exposure. Disconnected operational measures make it difficult to identify the largest downtime drivers, understand quality losses, and prioritize items that may fall below reorder thresholds.
+This project brings manufacturing and inventory data into a structured analytical model to provide visibility into key operational KPIs and potential areas for improvement.
 
-This project brings manufacturing and inventory measures into a common analytical structure and presents them through an executive dashboard.
+## Business Questions
 
-## Questions explored
+- How efficiently are production assets operating?
+- Which equipment failure modes contribute most to production losses?
+- What is the overall production defect rate?
+- Which inventory SKUs are below their reorder thresholds?
+- Which inventory categories contribute most to revenue?
+- Where should management prioritize operational improvements?
 
-- How efficiently are production assets operating (OEE)?
-- What failure modes contribute most to downtime?
-- What is the observed defect rate?
-- Which SKUs are below their reorder points?
-- How concentrated is revenue across inventory categories?
+## Key Metrics
 
-## Reported results
-
-The following figures are reported by the source project's validation output; review the methodology and data dictionary before using them in business decisions.
-
-| Measure | Reported result |
+| KPI | Reported Result |
 |---|---:|
-| Overall OEE | 65.0% |
-| Defect rate | 3.39% |
-| Avg. stock turnover | 1.28x |
-| SKUs below reorder point | 465 of 990 (47.0%) |
-| Revenue associated with below-reorder SKUs | $145,653 |
-| Class A share of catalog / revenue | 35% / 69.9% |
+| Overall Equipment Effectiveness (OEE) | 65.0% |
+| Defect Rate | 3.39% |
+| Average Stock Turnover | 1.28x |
+| SKUs Below Reorder Point | 465 |
+| Revenue Associated with Below-Reorder SKUs | $145,653 |
 
-## Technical workflow
+*Figures are inherited from the source project's validation output and should be independently verified before being used as business conclusions.*
 
-1. **Source data:** public manufacturing predictive-maintenance and grocery-inventory datasets.
-2. **ETL:** Python transforms raw CSVs into fact and dimension tables.
-3. **Warehouse modeling:** SQL schemas, KPI views, and analytical queries are provided for PostgreSQL validation and SQL Server use.
-4. **BI layer:** a Power BI Project includes a semantic model and report pages.
-5. **Dashboard preview:** a standalone HTML report is included in `dashboard/`.
+## Technical Architecture
 
-## Repository structure
+**Data Sources**
+- AI4I 2020 Predictive Maintenance Dataset
+- Grocery Inventory Dataset
 
-```text
-data/       Raw public datasets and processed fact/dimension CSVs
-etl/        Python transformation pipeline
-sql/        SQL Server and PostgreSQL scripts
-powerbi/    Power BI Project semantic model and report
-dashboard/  Standalone dashboard preview
-docs/       Data dictionary, KPI validation, and report guide
-scripts/    Supporting report/model generation scripts
-```
+**Data Processing**
+- Python
+- Pandas
+- CSV data transformation
 
-## Run / view
+**Data Modeling & Analytics**
+- SQL Server
+- PostgreSQL
+- Fact and dimension tables
+- KPI views and analytical queries
 
-- Open `dashboard/index.html` in a browser to view the static dashboard preview.
-- Open `powerbi/ManufacturingInventoryDashboard.pbip` in Power BI Desktop to inspect the report project. The source guide explains the expected processed-data folder parameter.
-- Review `docs/data_dictionary.md` for field definitions and derived business rules.
-- Review `docs/kpi_validation_output.txt` for the SQL validation output.
+**Business Intelligence**
+- Power BI
+- DAX
+- Power BI semantic model
+- Executive dashboard
 
-## Important data and methodology notes
+## Project Structure
 
-The source datasets do not directly provide all fields required for OEE or a multi-facility inventory model. The ETL therefore derives operational context (such as machine, shift, date, and distribution center assignments) using documented rules. Some production timing assumptions are synthetic. These are analytical assumptions, not observed factory records. Do not present the generated plant, machine, shift, or distribution-center context as actual company operations.
+- `data/` – Raw and processed datasets
+- `etl/` – Python transformation scripts
+- `sql/` – SQL Server and PostgreSQL scripts
+- `powerbi/` – Power BI report and semantic model
+- `dashboard/` – Interactive dashboard preview
+- `docs/` – Data dictionary, KPI validation and reporting documentation
+- `scripts/` – Supporting scripts
 
-## Data sources and licenses
+## Business Value
 
-- [AI4I 2020 Predictive Maintenance Dataset](https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset) — CC BY 4.0.
-- [Grocery Inventory dataset](https://github.com/piumalnipun9/Inventory-Management-Forecasting-using-Machine-Learning) — source project identifies this dataset as MIT licensed.
-- Original project and implementation: [eris03/manufacturing-inventory-analytics](https://github.com/eris03/manufacturing-inventory-analytics). See the retained `LICENSE` file for the original software license and copyright notice.
+The analysis supports:
+- Monitoring production efficiency and equipment performance.
+- Identifying recurring equipment failure patterns.
+- Evaluating inventory availability and reorder exposure.
+- Improving visibility into inventory and operational KPIs.
+- Supporting data-driven manufacturing and supply chain decisions.
 
-## Portfolio learning note
+## Data & Methodology Notes
 
-A meaningful next step is to independently extend this project: add a business requirement, implement and test a new SQL analysis, validate its output, and document the change. Be prepared to explain which components are inherited, which assumptions are synthetic, and which parts you personally modified.
+Some operational attributes, including machine, shift, date and distribution-center assignments, are derived using documented transformation rules. Certain production timing assumptions are synthetic and should not be interpreted as actual factory observations.
+
+## Project Attribution
+
+This portfolio study is adapted from [manufacturing-inventory-analytics](https://github.com/eris03/manufacturing-inventory-analytics).
+
+The original implementation, source datasets and relevant licensing information are acknowledged. The project is intended for learning and portfolio demonstration, with further independent extensions to be documented separately.
+
+## Getting Started
+
+1. Open `dashboard/index.html` in a browser to view the dashboard preview.
+2. Open the `.pbip` project in Power BI Desktop to inspect the report.
+3. Review `docs/data_dictionary.md` for field definitions.
+4. Review `docs/kpi_validation_output.txt` for KPI validation results.
